@@ -1,0 +1,161 @@
+.cart-hero {
+      padding-top: 120px;
+      padding-bottom: 30px;
+      max-width: 900px;
+      margin: 0 auto;
+      padding-left: 20px;
+    }
+    .cart-hero h1 {
+      font-size: 2.2rem;
+      color: #b9141a;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .cart-section {
+      max-width: 600px;
+      margin: 0 auto 60px auto;
+      padding: 0 20px;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 2px 12px rgba(31,38,135,0.06);
+      padding-bottom: 24px;
+    }
+    .cart-items-list {
+      margin-bottom: 18px;
+      margin-top: 18px;
+    }
+    .cart-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 6px;
+    }
+    .cart-item-info {
+      flex: 1;
+    }
+    .cart-item-name {
+      font-weight: 600;
+      color: #222;
+    }
+    .cart-item-qty {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .cart-item-qty input {
+      width: 40px;
+      text-align: center;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      font-size: 1rem;
+    }
+    .cart-item-remove {
+      background: none;
+      border: none;
+      color: #b9141a;
+      font-size: 1.2rem;
+      cursor: pointer;
+      margin-left: 8px;
+    }
+    .cart-total-row {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      font-size: 1.1rem;
+      margin-bottom: 16px;
+      margin-top: 18px;
+    }
+    .proceed-btn {
+      width: 100%;
+      background: #373d9b;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 0;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .proceed-btn:hover, .proceed-btn:focus {
+      background: #b9141a;
+    }
+    @media (max-width: 700px) {
+      .cart-hero { padding-top: 100px; padding-bottom: 18px; padding-left: 10px; }
+      .cart-hero h1 { font-size: 1.4rem; }
+      .cart-section { padding: 0 4px 18px 4px; }
+      .cart-item-row { font-size: 0.97rem; }
+    }
+    /* Order Modal (reuse from menu.html) */
+    .order-modal {
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      background: rgba(0,0,0,0.7);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 9999;
+    }
+    .order-modal-content {
+      background: #fff;
+      border-radius: 14px;
+      padding: 32px 24px 24px 24px;
+      max-width: 400px;
+      width: 95vw;
+      position: relative;
+      box-shadow: 0 8px 32px rgba(55,61,155,0.13);
+    }
+    .order-modal-close {
+      position: absolute;
+      top: 12px; right: 18px;
+      font-size: 2rem;
+      color: #b9141a;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .order-modal-content h2 {
+      margin-top: 0;
+      color: #373d9b;
+      font-size: 1.3rem;
+      margin-bottom: 18px;
+    }
+    #orderForm label {
+      display: block;
+      margin-top: 10px;
+      font-weight: 500;
+    }
+    #orderForm input, #orderForm select, #orderForm textarea {
+      width: 100%;
+      padding: 7px 8px;
+      margin-top: 3px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+    #orderForm button[type="submit"] {
+      margin-top: 14px;
+      width: 100%;
+      background: #373d9b;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 10px 0;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    #orderForm button[type="submit"]:hover, #orderForm button[type="submit"]:focus {
+      background: #b9141a;
+    }
+    #orderConfirmation {
+      color: #222;
+      font-size: 1.1rem;
+      background: #f3f4fa;
+      border-radius: 8px;
+      padding: 18px 12px;
+      text-align: center;
+    }
+    @media (max-width: 700px) {
+      .order-modal-content { padding: 18px 6px 12px 6px; }
+      .order-modal-close { top: 6px; right: 10px; font-size: 1.5rem; }
+    }

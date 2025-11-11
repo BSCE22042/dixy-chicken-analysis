@@ -1,0 +1,137 @@
+body { background: #f8f9fa; font-family: 'Poppins', sans-serif; }
+      .collection-hero {
+        padding-top: 120px;
+        padding-bottom: 18px;
+        max-width: 900px;
+        margin: 0 auto;
+        padding-left: 20px;
+      }
+      .collection-back {
+        display: flex;
+        align-items: center;
+        color: #222;
+        font-size: 1.1rem;
+        font-weight: 500;
+        text-decoration: none;
+        margin-bottom: 18px;
+        transition: color 0.2s, background 0.2s;
+        width: fit-content;
+        background: #f3f4fa;
+        border-radius: 22px;
+        padding: 6px 18px 6px 8px;
+        box-shadow: 0 2px 8px rgba(31,38,135,0.04);
+      }
+      .collection-back:hover { color: #b9141a; background: #f8eaea; }
+      .collection-back svg { margin-right: 8px; font-size: 1.2rem; }
+      .collection-hero h1 {
+        font-size: 2.2rem;
+        color: #222;
+        margin-bottom: 8px;
+        font-weight: 600;
+      }
+      .collection-hero p {
+        color: #666;
+        font-size: 1.05rem;
+        margin-bottom: 0;
+      }
+      .collection-divider {
+        border-bottom: 1.5px solid #ececec;
+        margin: 18px 0 0 0;
+      }
+      .collection-list-section {
+        max-width: 900px;
+        margin: 0 auto 60px auto;
+        padding: 0 20px;
+      }
+      .collection-list {
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 2px 12px rgba(31,38,135,0.06);
+        padding: 0;
+        margin: 0;
+        list-style: none;
+      }
+      .collection-location {
+        display: flex;
+        align-items: flex-start;
+        border-bottom: 1px solid #f0f0f0;
+        padding: 22px 28px 18px 28px;
+        transition: background 0.15s, box-shadow 0.15s, transform 0.15s;
+        cursor: pointer;
+        text-decoration: none;
+        color: inherit;
+        outline: none;
+        position: relative;
+      }
+      .collection-location:focus, .collection-location:hover {
+        background: #f7f8fd;
+        box-shadow: 0 4px 18px rgba(55,61,155,0.07);
+        z-index: 2;
+        transform: translateY(-1px) scale(1.01);
+      }
+      .collection-location:last-child { border-bottom: none; }
+      .collection-dot {
+        width: 13px;
+        height: 13px;
+        border-radius: 50%;
+        background: #d4171e;
+        margin-top: 7px;
+        margin-right: 16px;
+        flex-shrink: 0;
+        box-shadow: 0 1px 3px rgba(185,20,26,0.08);
+      }
+      .collection-info {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .collection-title-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .collection-title {
+        font-size: 1.13rem;
+        font-weight: 600;
+        color: #373d9b;
+        margin-bottom: 0;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+      .collection-title .location-icon {
+        width: 18px;
+        height: 18px;
+        display: inline-block;
+        vertical-align: middle;
+      }
+      .collection-address {
+        font-size: 0.98rem;
+        color: #444;
+      }
+      .collection-status {
+        font-size: 0.97rem;
+        color: #d4171e;
+        font-weight: 500;
+      }
+      .collection-arrow {
+        font-size: 1.5rem;
+        color: #888;
+        margin-left: 18px;
+        margin-top: 2px;
+        flex-shrink: 0;
+        align-self: center;
+      }
+      .collection-location[tabindex] { outline: none; }
+      .collection-location:active { background: #f3f4fa; }
+      @media (max-width: 700px) {
+        .collection-hero { padding-top: 100px; padding-bottom: 12px; padding-left: 10px; }
+        .collection-hero h1 { font-size: 1.4rem; }
+        .collection-list-section { padding: 0 4px; }
+        .collection-list { border-radius: 10px; }
+        .collection-location { padding: 16px 8px 12px 8px; }
+        .collection-title { font-size: 1rem; }
+        .collection-address { font-size: 0.93rem; }
+        .collection-status { font-size: 0.93rem; }
+      }

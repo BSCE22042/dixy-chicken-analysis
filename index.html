@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dixy Chicken - Delicious Fried Chicken & More</title>
+    <meta name="description" content="Order delicious fried chicken, burgers, and more from Dixy Chicken. Fast delivery and great prices!">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="images/Dixy_Chicken_logo.png">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <style>
+        .hero {
+            position: relative;
+            min-height: 250px;
+            background-size: cover;
+            background-position: center;
+            transition: background-image 0.7s cubic-bezier(0.4,0,0.2,1);
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1;
+        }
+        .hero .container, .hero-content, .hero-buttons, .discount-badge {
+            position: relative;
+            z-index: 2;
+        }
+        .gallery-lightbox {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: fixed;
+            z-index: 9999;
+            left: 0; top: 0; width: 100vw; height: 100vh;
+            background: rgba(0,0,0,0.85);
+            transition: opacity 0.2s;
+        }
+        .gallery-lightbox-img {
+            max-width: 90vw;
+            max-height: 80vh;
+            border-radius: 16px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+            background: #fff;
+        }
+        .gallery-lightbox-close {
+            position: absolute;
+            top: 40px;
+            right: 60px;
+            color: #fff;
+            font-size: 3rem;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 10000;
+            transition: color 0.2s;
+        }
+        .gallery-lightbox-close:hover { color: #b9141a; }
+        @media (max-width: 700px) {
+            .gallery-lightbox-img { max-width: 98vw; max-height: 60vh; }
+            .gallery-lightbox-close { top: 10px; right: 20px; font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <a href="index.html">
+                        <img src="images/Dixy_Chicken_logo.png" alt="Dixy Chicken Logo">
+                    </a>
+                </div>
+                
+                <div class="nav-links">
+                    <ul>
+                        <li><a href="#home" class="active">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#locations">Locations</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="order.html" class="order-btn">Order Now</a></li>
+                    </ul>
+                </div>
+                
+                <div class="mobile-menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <div class="cart-navbar">
+                    <a href="cart.html" id="cart-btn" aria-label="View cart">
+                        <svg width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="14" cy="14" r="14" fill="#f3f4fa"/><path d="M8 10h12l-1.5 8.5a2 2 0 01-2 1.5h-5a2 2 0 01-2-1.5L8 10zm2 0V8a4 4 0 118 0v2" stroke="#373d9b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="discount-bookmark" id="discountBookmark" onclick="window.location.href='order.html'">
+            <span>20%<br>OFF<br><small>on first order</small></span>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <h1>Delicious Fried Chicken & More</h1>
+                <p>Experience the perfect blend of crispy, juicy chicken and amazing flavors. Order now for a taste you'll never forget!</p>
+                <div class="hero-buttons">
+                    <a href="#gallery" class="btn primary-btn">View Gallery</a>
+                    <a href="order.html" class="btn secondary-btn">Order Online</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>About</h2>
+                    <p>At Dixy, we have something to stimulate every taste bud! We are known for our variety and the healthy options on our menu. As well as serving juicy, tender, crispy coated chicken using our unique blend of spices, our menu also offers grilled chicken, a variety of fresh salads, desserts, and other side dishes. At head office the company employ expert chefs to create and test its recipes, ensuring that the Dixy menu is the best it can possibly be.</p>
+                </div>
+                <div class="about-image">
+                    <img src="images/burger.jpg" alt="Dixy Chicken Store" data-src="images/burger.jpg">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <h2>Gallery</h2>
+            <div class="gallery-marquee">
+                <div class="gallery-track">
+                    <img src="images/1.jpg" alt="Gallery 1" loading="lazy">
+                    <img src="images/cuR5xTsPPxzSpBEz3DSHOMJkThA.jpg" alt="Gallery 2" loading="lazy">
+                    <img src="images/9K6OOjoFJuBqy0qKVrNEKa96C8.jpg" alt="Gallery 3" loading="lazy">
+                    <img src="images/burger.jpg" alt="Gallery 4" loading="lazy">
+                    <img src="images/M5JlbFXCuivuSuRrJVUIadWYmmQ.jpg" alt="Gallery 5" loading="lazy">
+                    <!-- Duplicate images for seamless loop -->
+                    <img src="images/a1.jpg" alt="Gallery 1" loading="lazy">
+                    <img src="images/cuR5xTsPPxzSpBEz3DSHOMJkThA.jpg" alt="Gallery 2" loading="lazy">
+                    <img src="images/9K6OOjoFJuBqy0qKVrNEKa96C8.jpg" alt="Gallery 3" loading="lazy">
+                    <img src="images/burger.jpg" alt="Gallery 4" loading="lazy">
+                    <img src="images/M5JlbFXCuivuSuRrJVUIadWYmmQ.jpg" alt="Gallery 5" loading="lazy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Locations Section -->
+    <section id="locations" class="locations">
+        <div class="container">
+            <h2>Our Locations</h2>
+            <div id="locations-map"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="images/Dixy_Chicken_logo.png" alt="Dixy Chicken Logo">
+                    <p>Delicious food, great prices, and amazing service since 1989.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Quick Links</h4>
+                        <ul>
+                            <li><a href="#home">Home</a></li>
+                            <li><a href="#gallery">Gallery</a></li>
+                            <li><a href="#about">About</a></li>
+                            <li><a href="#locations">Locations</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Contact</h4>
+                        <ul>
+                            <li><a href="tel:+441234567890">01234 567890</a></li>
+                            <li><a href="mailto:info@dixychicken.com">info@dixychicken.com</a></li>
+                            <li>123 High Street, London</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Follow Us</h4>
+                        <ul>
+                            <li><a href="#" target="_blank">Facebook</a></li>
+                            <li><a href="#" target="_blank">Twitter</a></li>
+                            <li><a href="#" target="_blank">Instagram</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Dixy Chicken. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+
+    <script async defer src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDPmaK_ZeZzYITQHT9KpftobsXIz3r8SWo&callback=initLocationsMap"></script>
+   
+    <!-- Gallery Lightbox Modal -->
+    <div id="gallery-lightbox" class="gallery-lightbox" style="display:none;">
+      <span class="gallery-lightbox-close">&times;</span>
+      <img class="gallery-lightbox-img" src="" alt="Gallery Full">
+    </div>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        // Open lightbox on image click
+        document.querySelectorAll('.gallery-track img').forEach(img => {
+          img.addEventListener('click', function() {
+            const lightbox = document.getElementById('gallery-lightbox');
+            const lightboxImg = document.querySelector('.gallery-lightbox-img');
+            lightboxImg.src = this.src;
+            lightbox.style.display = 'flex';
+          });
+        });
+
+        // Close lightbox on cross button click
+        document.querySelector('.gallery-lightbox-close').onclick = function() {
+          document.getElementById('gallery-lightbox').style.display = 'none';
+        };
+
+        // Close lightbox when clicking outside the image
+        document.getElementById('gallery-lightbox').onclick = function(e) {
+          if (e.target === this) this.style.display = 'none';
+        };
+      });
+    </script>
+</body>
+</html>

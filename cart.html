@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart | Dixy Chicken</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/cart.css">
+  <link rel="icon" type="image/png" href="images/Dixy_Chicken_logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <nav class="navbar">
+        <div class="logo">
+          <a href="index.html">
+            <img src="images/Dixy_Chicken_logo.png" alt="Dixy Chicken Logo">
+          </a>
+        </div>
+        <div class="nav-links">
+          <ul>
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="index.html#gallery">Gallery</a></li>
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="index.html#locations">Locations</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="order.html" class="order-btn">Order Online</a></li>
+          </ul>
+        </div>
+        <div class="cart-navbar">
+          <a href="cart.html" id="cart-btn" aria-label="View cart">
+            <svg width="28" height="28" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="14" cy="14" r="14" fill="#f3f4fa"/><path d="M8 10h12l-1.5 8.5a2 2 0 01-2 1.5h-5a2 2 0 01-2-1.5L8 10zm2 0V8a4 4 0 118 0v2" stroke="#373d9b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+        <div class="mobile-menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="cart-hero">
+      <h1>Your Cart</h1>
+    </div>
+    <section class="cart-section">
+      <div class="cart-items-list" id="cart-items-list"></div>
+      <div class="cart-total-row">
+        <span>Total:</span>
+        <span id="cart-total">£0.00</span>
+      </div>
+      <button id="proceed-to-order" class="proceed-btn">Proceed to Order</button>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo">
+          <img src="images/Dixy_Chicken_logo.png" alt="Dixy Chicken Logo">
+          <p>Delicious food, great prices, and amazing service since 1989.</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-column">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="index.html#home">Home</a></li>
+              <li><a href="index.html#gallery">Gallery</a></li>
+              <li><a href="index.html#about">About</a></li>
+              <li><a href="index.html#locations">Locations</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h4>Contact</h4>
+            <ul>
+              <li><a href="tel:+441234567890">01234 567890</a></li>
+              <li><a href="mailto:info@dixychicken.com">info@dixychicken.com</a></li>
+              <li>123 High Street, London</li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h4>Follow Us</h4>
+            <ul>
+              <li><a href="#" target="_blank">Facebook</a></li>
+              <li><a href="#" target="_blank">Twitter</a></li>
+              <li><a href="#" target="_blank">Instagram</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2024 Dixy Chicken. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+  <!-- Order Modal (reused from menu.html) -->
+  <div id="order-modal" class="order-modal" style="display:none;">
+    <div class="order-modal-content">
+      <span class="order-modal-close" tabindex="0">&times;</span>
+      <h2>Place Your Order</h2>
+      <form id="orderForm">
+        <label for="customerName">Name*</label>
+        <input type="text" id="customerName" name="customerName" required>
+        <label for="customerPhone">Phone*</label>
+        <input type="tel" id="customerPhone" name="customerPhone" required pattern="[0-9\-\+\s]+">
+        <label for="orderType">Order Type*</label>
+        <select id="orderType" name="orderType" required>
+          <option value="collection">Collection</option>
+          <option value="delivery">Delivery</option>
+        </select>
+        <div id="addressFields" style="display:none;">
+          <label for="customerAddress">Address*</label>
+          <input type="text" id="customerAddress" name="customerAddress">
+        </div>
+        <!-- Cart summary will be shown in confirmation -->
+        <button type="submit">Submit Order</button>
+      </form>
+      <div id="orderConfirmation" style="display:none; margin-top:20px;"></div>
+    </div>
+  </div>
+  <script>
+  // --- CART LOGIC ---
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+  const cartItemsList = document.getElementById('cart-items-list');
+  const cartTotal = document.getElementById('cart-total');
+  const proceedToOrder = document.getElementById('proceed-to-order');
+  const cartCount = document.getElementById('cart-count');
+
+  function updateCartCount() {
+    cartCount.textContent = cart.reduce((sum, item) => sum + item.qty, 0);
+  }
+  function updateCart() {
+    localStorage.setItem('cart', JSON.stringify(cart));
+    updateCartCount();
+    renderCartItems();
+  }
+  function renderCartItems() {
+    if (cart.length === 0) {
+      cartItemsList.innerHTML = '<p>Your cart is empty.</p>';
+      cartTotal.textContent = '£0.00';
+      proceedToOrder.disabled = true;
+      return;
+    }
+    let html = '';
+    let total = 0;
+    cart.forEach((item, idx) => {
+      const subtotal = (item.price * item.qty);
+      total += subtotal;
+      html += `<div class='cart-item-row'>
+        <div class='cart-item-info'>
+          <span class='cart-item-name'>${item.name}</span><br>
+          <span>£${item.price.toFixed(2)}</span>
+        </div>
+        <div class='cart-item-qty'>
+          <input type='number' min='1' value='${item.qty}' data-idx='${idx}' class='cart-qty-input'>
+          <button class='cart-item-remove' data-idx='${idx}' title='Remove'>&times;</button>
+        </div>
+        <div>£${subtotal.toFixed(2)}</div>
+      </div>`;
+    });
+    cartItemsList.innerHTML = html;
+    cartTotal.textContent = '£' + total.toFixed(2);
+    proceedToOrder.disabled = false;
+  }
+  // Cart quantity change & remove
+  cartItemsList.onclick = function(e) {
+    if (e.target.classList.contains('cart-qty-input')) {
+      e.target.onchange = function() {
+        const idx = +e.target.dataset.idx;
+        cart[idx].qty = Math.max(1, parseInt(e.target.value));
+        updateCart();
+      };
+    }
+    if (e.target.classList.contains('cart-item-remove')) {
+      const idx = +e.target.dataset.idx;
+      cart.splice(idx, 1);
+      updateCart();
+    }
+  };
+  // --- ORDER MODAL LOGIC ---
+  const orderModal = document.getElementById('order-modal');
+  const orderForm = document.getElementById('orderForm');
+  const orderConfirmation = document.getElementById('orderConfirmation');
+  const closeModal = document.querySelector('.order-modal-close');
+  const addressFields = document.getElementById('addressFields');
+  const orderType = document.getElementById('orderType');
+  const customerAddress = document.getElementById('customerAddress');
+  proceedToOrder.onclick = function() {
+    orderModal.style.display = 'flex';
+    orderConfirmation.style.display = 'none';
+    orderForm.style.display = 'block';
+    // Show cart summary in confirmation
+    let summary = '<b>Your Order:</b><ul style="text-align:left;">';
+    cart.forEach(item => {
+      summary += `<li>${item.qty} x ${item.name} (£${item.price.toFixed(2)} each)</li>`;
+    });
+    summary += '</ul>';
+    document.getElementById('orderConfirmation').innerHTML = summary;
+  };
+  // Order modal close
+  closeModal.onclick = function() { orderModal.style.display = 'none'; };
+  closeModal.onkeydown = function(e) { if (e.key === 'Enter' || e.key === ' ') orderModal.style.display = 'none'; };
+  window.onclick = function(event) {
+    if (event.target === orderModal) orderModal.style.display = 'none';
+  };
+  orderType.onchange = function() {
+    if (orderType.value === 'delivery') {
+      addressFields.style.display = 'block';
+      customerAddress.required = true;
+    } else {
+      addressFields.style.display = 'none';
+      customerAddress.required = false;
+    }
+  };
+  orderForm.onsubmit = function(e) {
+    e.preventDefault();
+    if (!orderForm.checkValidity()) {
+      orderForm.reportValidity();
+      return;
+    }
+    // Confirmation message
+    let summary = `<b>Thank you, ${orderForm.customerName.value}!</b><br>Your order has been placed.<br><br><b>Order details:</b><ul style='text-align:left;'>`;
+    cart.forEach(item => {
+      summary += `<li>${item.qty} x ${item.name} (£${item.price.toFixed(2)} each)</li>`;
+    });
+    summary += '</ul>';
+    if (orderType.value === 'delivery') summary += `<b>Delivery address:</b> ${customerAddress.value}<br>`;
+    summary += `<b>Contact:</b> ${orderForm.customerPhone.value}`;
+    orderConfirmation.innerHTML = summary;
+    orderConfirmation.style.display = 'block';
+    orderForm.style.display = 'none';
+    // Clear cart
+    cart = [];
+    updateCart();
+  };
+  // On page load
+  updateCart();
+  </script>
+</body>
+</html> 
